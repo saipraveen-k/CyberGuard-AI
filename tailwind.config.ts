@@ -69,6 +69,12 @@ export default {
           DEFAULT: "hsl(var(--danger))",
           foreground: "hsl(var(--danger-foreground))",
           glow: "hsl(var(--danger-glow))",
+          dark: "hsl(var(--danger-dark))",
+        },
+        critical: {
+          DEFAULT: "hsl(var(--critical))",
+          foreground: "hsl(var(--critical-foreground))",
+          glow: "hsl(var(--critical-glow))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

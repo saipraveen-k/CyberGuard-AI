@@ -6,56 +6,64 @@
 
 @layer base {
   :root {
-    /* Core Background & Text */
-    --background: 240 10% 98%;
-    --foreground: 240 10% 9%;
+    /* Cybersecurity Dark Theme */
+    --background: 220 13% 8%;
+    --foreground: 210 20% 95%;
 
     /* Dashboard Specific Colors */
-    --dashboard-bg: 240 4% 96%;
-    --dashboard-card: 0 0% 100%;
-    --dashboard-border: 240 6% 90%;
+    --dashboard-bg: 220 13% 6%;
+    --dashboard-card: 220 13% 11%;
+    --dashboard-border: 220 13% 18%;
 
-    /* Brand Colors */
-    --primary: 221 83% 53%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 221 83% 63%;
+    /* Brand Colors - Cyber Blue */
+    --primary: 200 95% 50%;
+    --primary-foreground: 220 13% 8%;
+    --primary-glow: 200 95% 60%;
 
-    /* Success & Status Colors */
-    --success: 142 71% 45%;
+    /* Security Status Colors */
+    --success: 142 76% 36%;
     --success-foreground: 0 0% 100%;
-    --success-glow: 142 71% 55%;
+    --success-glow: 142 76% 46%;
+    --success-dark: 142 76% 26%;
 
-    --warning: 48 96% 53%;
-    --warning-foreground: 240 10% 9%;
-    --warning-glow: 48 96% 63%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 13% 8%;
+    --warning-glow: 38 92% 60%;
+    --warning-dark: 38 92% 40%;
 
-    --danger: 348 83% 47%;
+    --danger: 0 84% 60%;
     --danger-foreground: 0 0% 100%;
-    --danger-glow: 348 83% 57%;
+    --danger-glow: 0 84% 70%;
+    --danger-dark: 0 84% 50%;
+
+    /* Critical Threat Colors */
+    --critical: 0 100% 50%;
+    --critical-foreground: 0 0% 100%;
+    --critical-glow: 0 100% 60%;
 
     /* UI Components */
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 9%;
-    --card-shadow: 240 5% 84%;
+    --card: 220 13% 11%;
+    --card-foreground: 210 20% 95%;
+    --card-shadow: 220 13% 4%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 9%;
+    --popover: 220 13% 11%;
+    --popover-foreground: 210 20% 95%;
 
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 240 6% 10%;
+    --secondary: 220 13% 16%;
+    --secondary-foreground: 210 20% 95%;
 
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
+    --muted: 220 13% 16%;
+    --muted-foreground: 210 12% 65%;
 
-    --accent: 240 5% 96%;
-    --accent-foreground: 240 6% 10%;
+    --accent: 220 13% 16%;
+    --accent-foreground: 210 20% 95%;
 
-    --destructive: 348 83% 47%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 221 83% 53%;
+    --border: 220 13% 18%;
+    --input: 220 13% 18%;
+    --ring: 200 95% 50%;
 
     --radius: 0.5rem;
 
