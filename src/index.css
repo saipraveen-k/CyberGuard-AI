@@ -2,39 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Dashboard Design System - Professional, Modern, Interactive */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core Background & Text */
+    --background: 240 10% 98%;
+    --foreground: 240 10% 9%;
 
+    /* Dashboard Specific Colors */
+    --dashboard-bg: 240 4% 96%;
+    --dashboard-card: 0 0% 100%;
+    --dashboard-border: 240 6% 90%;
+
+    /* Brand Colors */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 221 83% 63%;
+
+    /* Success & Status Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-glow: 142 71% 55%;
+
+    --warning: 48 96% 53%;
+    --warning-foreground: 240 10% 9%;
+    --warning-glow: 48 96% 63%;
+
+    --danger: 348 83% 47%;
+    --danger-foreground: 0 0% 100%;
+    --danger-glow: 348 83% 57%;
+
+    /* UI Components */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 240 10% 9%;
+    --card-shadow: 240 5% 84%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 240 10% 9%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 6% 10%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 348 83% 47%;
+    --destructive-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 221 83% 53%;
 
     --radius: 0.5rem;
 
@@ -56,33 +77,56 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Core Background & Text */
+    --background: 240 10% 4%;
+    --foreground: 240 5% 96%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    /* Dashboard Specific Colors */
+    --dashboard-bg: 240 10% 6%;
+    --dashboard-card: 240 10% 8%;
+    --dashboard-border: 240 6% 20%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    /* Brand Colors */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 221 83% 63%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    /* Success & Status Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-glow: 142 71% 55%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --warning: 48 96% 53%;
+    --warning-foreground: 240 10% 9%;
+    --warning-glow: 48 96% 63%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --danger: 348 83% 47%;
+    --danger-foreground: 0 0% 100%;
+    --danger-glow: 348 83% 57%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    /* UI Components */
+    --card: 240 10% 8%;
+    --card-foreground: 240 5% 96%;
+    --card-shadow: 240 10% 2%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --popover: 240 10% 8%;
+    --popover-foreground: 240 5% 96%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --secondary: 240 6% 15%;
+    --secondary-foreground: 240 5% 96%;
+
+    --muted: 240 6% 15%;
+    --muted-foreground: 240 5% 64%;
+
+    --accent: 240 6% 15%;
+    --accent-foreground: 240 5% 96%;
+
+    --destructive: 348 83% 47%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 20%;
+    --input: 240 6% 20%;
+    --ring: 221 83% 53%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -91,6 +135,24 @@ All colors MUST be HSL.
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(var(--success-glow)));
+    --gradient-warning: linear-gradient(135deg, hsl(var(--warning)), hsl(var(--warning-glow)));
+    --gradient-danger: linear-gradient(135deg, hsl(var(--danger)), hsl(var(--danger-glow)));
+
+    /* Shadows & Effects */
+    --shadow-soft: 0 2px 8px -2px hsl(var(--card-shadow) / 0.1);
+    --shadow-medium: 0 4px 16px -4px hsl(var(--card-shadow) / 0.15);
+    --shadow-large: 0 8px 32px -8px hsl(var(--card-shadow) / 0.2);
+    --glow-primary: 0 0 24px hsl(var(--primary) / 0.3);
+    --glow-success: 0 0 24px hsl(var(--success) / 0.3);
+
+    /* Animations */
+    --transition-fast: 0.15s ease-out;
+    --transition-medium: 0.3s ease-out;
+    --transition-slow: 0.5s ease-out;
   }
 }
 
@@ -100,6 +162,102 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Dashboard Layout */
+  .dashboard-background {
+    @apply bg-gradient-to-br from-background to-dashboard-bg;
+  }
+
+  .dashboard-card {
+    @apply bg-card border border-dashboard-border rounded-lg shadow-md hover:shadow-lg transition-all duration-300;
+  }
+
+  .kpi-card {
+    @apply dashboard-card p-6 hover:scale-[1.02] hover:shadow-xl;
+  }
+
+  /* Animations */
+  .animate-counter {
+    animation: countUp 0.8s ease-out;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-lg;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-[0_0_24px_theme(colors.primary/30%)];
+  }
+}
+
+@layer components {
+  /* Status Indicators */
+  .status-success {
+    @apply bg-gradient-to-r from-success to-success-glow text-success-foreground;
+  }
+
+  .status-warning {
+    @apply bg-gradient-to-r from-warning to-warning-glow text-warning-foreground;
+  }
+
+  .status-danger {
+    @apply bg-gradient-to-r from-danger to-danger-glow text-danger-foreground;
+  }
+
+  .status-primary {
+    @apply bg-gradient-to-r from-primary to-primary-glow text-primary-foreground;
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  }
+  to {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.4);
   }
 }
