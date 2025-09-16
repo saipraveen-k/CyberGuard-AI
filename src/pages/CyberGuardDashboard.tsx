@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Input } from "@/components/ui/input"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { 
   AlertTriangle, 
   Shield, 
@@ -17,8 +19,18 @@ import {
   TrendingUp,
   BarChart3,
   PieChart,
-  Hash
+  Hash,
+  User,
+  Settings,
+  LogOut,
+  Search,
+  Filter,
+  Zap,
+  ShieldOff,
+  Bell,
+  Globe
 } from "lucide-react"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart as RechartsPieChart, Cell, BarChart, Bar } from "recharts"
 
 // Real-time alerts data
@@ -159,9 +171,127 @@ const getStatusColor = (status: string) => {
 
 export default function CyberGuardDashboard() {
   const [selectedAlert, setSelectedAlert] = useState(alerts[0])
+  const [searchTerm, setSearchTerm] = useState("")
+  const [severityFilter, setSeverityFilter] = useState("all")
+  const [dateFilter, setDateFilter] = useState("today")
 
   return (
     <div className="min-h-screen bg-background p-6 space-y-6">
+      {/* Top Bar with User Access Panel */}
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center space-x-4">
+          <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent">
+            CyberGuard AI Dashboard
+          </h1>
+        </div>
+        
+        {/* User Access Panel */}
+        <div className="flex items-center space-x-4">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="flex items-center space-x-2">
+                <User className="h-4 w-4" />
+                <div className="text-left">
+                  <div className="text-sm font-medium">John Doe</div>
+                  <div className="text-xs text-muted-foreground">Security Admin</div>
+                </div>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <User className="mr-2 h-4 w-4" />
+                Profile
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Settings className="mr-2 h-4 w-4" />
+                Settings
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="text-danger">
+                <LogOut className="mr-2 h-4 w-4" />
+                Logout
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+
+      {/* Search & Filter Bar */}
+      <Card className="dashboard-card">
+        <CardContent className="pt-6">
+          <div className="flex flex-col sm:flex-row gap-4 items-center">
+            <div className="flex-1 relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search incidents, IPs, threats..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+            <div className="flex gap-2">
+              <Select value={severityFilter} onValueChange={setSeverityFilter}>
+                <SelectTrigger className="w-32">
+                  <SelectValue placeholder="Severity" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Levels</SelectItem>
+                  <SelectItem value="critical">Critical</SelectItem>
+                  <SelectItem value="high">High</SelectItem>
+                  <SelectItem value="medium">Medium</SelectItem>
+                  <SelectItem value="low">Low</SelectItem>
+                </SelectContent>
+              </Select>
+              <Select value={dateFilter} onValueChange={setDateFilter}>
+                <SelectTrigger className="w-32">
+                  <SelectValue placeholder="Date" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="today">Today</SelectItem>
+                  <SelectItem value="week">This Week</SelectItem>
+                  <SelectItem value="month">This Month</SelectItem>
+                  <SelectItem value="all">All Time</SelectItem>
+                </SelectContent>
+              </Select>
+              <Button variant="outline" size="icon">
+                <Filter className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Response Playbooks Shortcuts */}
+      <Card className="dashboard-card border-warning/20 bg-gradient-to-r from-warning/5 to-success/5">
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2 text-warning">
+            <Zap className="h-5 w-5" />
+            <span>Quick Response Actions</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <Button variant="destructive" className="flex items-center space-x-2">
+              <Ban className="h-4 w-4" />
+              <span>Block IP</span>
+            </Button>
+            <Button variant="outline" className="flex items-center space-x-2 border-warning text-warning hover:bg-warning hover:text-warning-foreground">
+              <ShieldOff className="h-4 w-4" />
+              <span>Isolate Host</span>
+            </Button>
+            <Button variant="outline" className="flex items-center space-x-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+              <Bell className="h-4 w-4" />
+              <span>Notify Team</span>
+            </Button>
+            <Button variant="outline" className="flex items-center space-x-2 border-success text-success hover:bg-success hover:text-success-foreground">
+              <CheckCircle className="h-4 w-4" />
+              <span>Mark Resolved</span>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
       {/* Real-Time Alerts - Top Panel */}
       <Card className="border-danger/20 bg-gradient-to-r from-danger/5 to-warning/5">
         <CardHeader>
@@ -206,6 +336,51 @@ export default function CyberGuardDashboard() {
               ))}
             </div>
           </ScrollArea>
+        </CardContent>
+      </Card>
+
+      {/* Threat Map (Optional) */}
+      <Card className="dashboard-card border-primary/20 bg-gradient-to-r from-primary/5 to-transparent">
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2 text-primary">
+            <Globe className="h-5 w-5" />
+            <span>Global Threat Map</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="relative h-48 bg-muted/30 rounded-lg overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-danger/10" />
+            {/* Simulated threat indicators */}
+            <div className="absolute top-8 left-12 w-3 h-3 bg-danger rounded-full animate-pulse" title="Attack from Russia" />
+            <div className="absolute top-16 left-24 w-2 h-2 bg-warning rounded-full animate-pulse" title="Suspicious activity from China" />
+            <div className="absolute top-12 right-20 w-2 h-2 bg-danger rounded-full animate-pulse" title="Malware from North Korea" />
+            <div className="absolute bottom-16 left-16 w-2 h-2 bg-warning rounded-full animate-pulse" title="Phishing from Iran" />
+            
+            {/* Map overlay */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center text-muted-foreground">
+                <MapPin className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                <p className="text-sm">Real-time Attack Origins</p>
+                <p className="text-xs">🔴 Critical • 🟡 Medium</p>
+              </div>
+            </div>
+          </div>
+          
+          {/* Threat summary */}
+          <div className="grid grid-cols-3 gap-4 mt-4">
+            <div className="text-center">
+              <div className="text-lg font-bold text-danger">12</div>
+              <div className="text-xs text-muted-foreground">Active Threats</div>
+            </div>
+            <div className="text-center">
+              <div className="text-lg font-bold text-warning">8</div>
+              <div className="text-xs text-muted-foreground">Countries</div>
+            </div>
+            <div className="text-center">
+              <div className="text-lg font-bold text-success">45</div>
+              <div className="text-xs text-muted-foreground">Blocked Today</div>
+            </div>
+          </div>
         </CardContent>
       </Card>
 
