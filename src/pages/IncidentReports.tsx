@@ -191,7 +191,7 @@ export default function IncidentReports() {
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Avg. Response Time</p>
                 <p className="text-2xl font-bold text-warning">2.4h</p>
-                <p className="text-xs text-warning">Target: < 4h</p>
+                <p className="text-xs text-warning">Target: &lt; 4h</p>
               </div>
               <User className="h-8 w-8 text-warning" />
             </div>
