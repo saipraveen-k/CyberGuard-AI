@@ -14,16 +14,256 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      alerts: {
+        Row: {
+          category: string | null
+          created_at: string | null
+          description: string | null
+          id: string
+          incident_id: string | null
+          location: string | null
+          severity: string
+          source: string | null
+          status: string | null
+          title: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          incident_id?: string | null
+          location?: string | null
+          severity: string
+          source?: string | null
+          status?: string | null
+          title: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          incident_id?: string | null
+          location?: string | null
+          severity?: string
+          source?: string | null
+          status?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alerts_incident_id_fkey"
+            columns: ["incident_id"]
+            isOneToOne: false
+            referencedRelation: "incidents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      blockchain_logs: {
+        Row: {
+          action: string
+          hash: string
+          id: string
+          incident_id: string | null
+          metadata: Json | null
+          timestamp: string | null
+        }
+        Insert: {
+          action: string
+          hash: string
+          id?: string
+          incident_id?: string | null
+          metadata?: Json | null
+          timestamp?: string | null
+        }
+        Update: {
+          action?: string
+          hash?: string
+          id?: string
+          incident_id?: string | null
+          metadata?: Json | null
+          timestamp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blockchain_logs_incident_id_fkey"
+            columns: ["incident_id"]
+            isOneToOne: false
+            referencedRelation: "incidents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      incidents: {
+        Row: {
+          assigned_to: string | null
+          attack_type: string | null
+          confidence: number | null
+          created_at: string | null
+          description: string | null
+          destination_ip: string | null
+          features: Json | null
+          id: string
+          mitre_attack_ids: string[] | null
+          severity: string
+          source_ip: string | null
+          status: string
+          title: string
+          updated_at: string | null
+        }
+        Insert: {
+          assigned_to?: string | null
+          attack_type?: string | null
+          confidence?: number | null
+          created_at?: string | null
+          description?: string | null
+          destination_ip?: string | null
+          features?: Json | null
+          id?: string
+          mitre_attack_ids?: string[] | null
+          severity: string
+          source_ip?: string | null
+          status?: string
+          title: string
+          updated_at?: string | null
+        }
+        Update: {
+          assigned_to?: string | null
+          attack_type?: string | null
+          confidence?: number | null
+          created_at?: string | null
+          description?: string | null
+          destination_ip?: string | null
+          features?: Json | null
+          id?: string
+          mitre_attack_ids?: string[] | null
+          severity?: string
+          source_ip?: string | null
+          status?: string
+          title?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      playbook_executions: {
+        Row: {
+          completed_at: string | null
+          created_at: string | null
+          executed_by: string
+          execution_log: Json | null
+          id: string
+          incident_id: string | null
+          playbook_id: string
+          status: string | null
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string | null
+          executed_by: string
+          execution_log?: Json | null
+          id?: string
+          incident_id?: string | null
+          playbook_id: string
+          status?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string | null
+          executed_by?: string
+          execution_log?: Json | null
+          id?: string
+          incident_id?: string | null
+          playbook_id?: string
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "playbook_executions_incident_id_fkey"
+            columns: ["incident_id"]
+            isOneToOne: false
+            referencedRelation: "incidents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "playbook_executions_playbook_id_fkey"
+            columns: ["playbook_id"]
+            isOneToOne: false
+            referencedRelation: "playbooks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      playbooks: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          name: string
+          required_roles: Database["public"]["Enums"]["app_role"][] | null
+          steps: Json
+          trigger_conditions: Json | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          required_roles?: Database["public"]["Enums"]["app_role"][] | null
+          steps: Json
+          trigger_conditions?: Json | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          required_roles?: Database["public"]["Enums"]["app_role"][] | null
+          steps?: Json
+          trigger_conditions?: Json | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "analyst" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +390,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "analyst", "user"],
+    },
   },
 } as const
