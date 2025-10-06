@@ -261,6 +261,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      insert_blockchain_log: {
+        Args: {
+          _action: string
+          _hash: string
+          _incident_id: string
+          _metadata?: Json
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "analyst" | "user"
