@@ -189,4 +189,40 @@ if ($mysqli->connect_error) {
 - For local development it's common to use `root` with an empty password, but create a dedicated DB user for anything more than local testing.
 - Keep `.env` out of version control (add to .gitignore).
 
+# AI Threat Prediction Integration
+
+## Overview
+
+- Added AI Threat Prediction feature in `src/pages/ThreatAnalytics.tsx`.
+- Form inputs: IP Address, Packet Size, Protocol (TCP, UDP, ICMP).
+- Submits data to FastAPI backend `/predict` endpoint.
+- Backend uses IsolationForest model for threat scoring.
+- Displays threat score and label dynamically in a card.
+- Handles loading and error states for better UX.
+
+## Backend
+
+- FastAPI server in `ai_server.py` exposes `/predict` POST endpoint.
+- Model loaded from `model.pkl`.
+- Input validation and preprocessing included.
+
+## Running the Project
+
+1. Start FastAPI backend:
+   ```
+   python ai_server.py
+   ```
+2. Start frontend dev server:
+   ```
+   npm run dev
+   ```
+3. Access frontend at `http://localhost:8081` (or port shown).
+4. Navigate to Threat Analytics page to use AI Threat Prediction.
+
+## Testing
+
+- Use the form on Threat Analytics page to test predictions.
+- Backend can be tested with `test_predict.py`.
+
+
 ...existing code...
