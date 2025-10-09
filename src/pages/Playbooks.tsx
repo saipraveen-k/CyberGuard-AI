@@ -1,12 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { 
-  Play, 
-  Pause, 
-  Settings, 
-  BookOpen, 
+import {
+  Play,
+  Pause,
+  Settings,
+  BookOpen,
   Zap,
   Clock,
   CheckCircle,
@@ -16,119 +15,123 @@ import {
   Eye,
   Users
 } from "lucide-react"
+import { useState, useEffect } from "react"
+import { supabase } from "@/integrations/supabase/client"
+import { useAuth } from "@/hooks/useAuth"
+import { useToast } from "@/hooks/use-toast"
+import { Database } from "@/integrations/supabase/types"
 
-const playbooks = [
-  {
-    id: 1,
-    name: "Malware Incident Response",
-    description: "Automated response to malware detection including isolation and analysis",
-    status: "active",
-    lastRun: "2 minutes ago",
-    successRate: 94,
-    totalRuns: 247,
-    avgExecutionTime: "45s",
-    triggers: ["Malware Detection", "Suspicious File", "Endpoint Alert"],
-    actions: [
-      "Isolate affected endpoint",
-      "Quarantine malicious files",
-      "Update threat signatures",
-      "Notify security team",
-      "Generate incident report"
-    ]
-  },
-  {
-    id: 2,
-    name: "Brute Force Attack Mitigation",
-    description: "Block IPs and accounts after multiple failed login attempts",
-    status: "active",
-    lastRun: "15 minutes ago",
-    successRate: 98,
-    totalRuns: 156,
-    avgExecutionTime: "12s",
-    triggers: ["Failed Login Threshold", "Brute Force Pattern"],
-    actions: [
-      "Block source IP address",
-      "Disable compromised account",
-      "Alert system administrators",
-      "Log security event",
-      "Update firewall rules"
-    ]
-  },
-  {
-    id: 3,
-    name: "DDoS Protection Protocol",
-    description: "Activate protection measures during volumetric attacks",
-    status: "standby",
-    lastRun: "2 hours ago",
-    successRate: 89,
-    totalRuns: 23,
-    avgExecutionTime: "2m 15s",
-    triggers: ["Traffic Spike", "DDoS Pattern", "Service Degradation"],
-    actions: [
-      "Enable rate limiting",
-      "Activate CDN protection",
-      "Block attack vectors",
-      "Scale infrastructure",
-      "Notify operations team"
-    ]
-  },
-  {
-    id: 4,
-    name: "Data Exfiltration Prevention",
-    description: "Respond to suspicious data transfer activities",
-    status: "active",
-    lastRun: "1 hour ago",
-    successRate: 91,
-    totalRuns: 67,
-    avgExecutionTime: "1m 30s",
-    triggers: ["Large Data Transfer", "Unusual Access Pattern", "DLP Alert"],
-    actions: [
-      "Block data transfer",
-      "Quarantine affected systems",
-      "Preserve forensic evidence",
-      "Escalate to incident team",
-      "Review access permissions"
-    ]
-  },
-  {
-    id: 5,
-    name: "Phishing Response Automation",
-    description: "Handle phishing attempts and protect users",
-    status: "active",
-    lastRun: "30 minutes ago",
-    successRate: 96,
-    totalRuns: 189,
-    avgExecutionTime: "35s",
-    triggers: ["Phishing Email", "Suspicious Link", "User Report"],
-    actions: [
-      "Quarantine phishing emails",
-      "Block malicious URLs",
-      "Warn affected users",
-      "Update email filters",
-      "Analyze attack patterns"
-    ]
-  }
-]
-
-const getStatusColor = (status: string) => {
-  switch (status) {
-    case "active": return "text-success"
-    case "standby": return "text-warning"
-    case "disabled": return "text-muted-foreground"
-    default: return "text-muted-foreground"
-  }
+type PlaybookData = {
+  id: string
+  name: string
+  description: string | null
+  steps: any
 }
 
-const getStatusBadge = (status: string) => {
-  switch (status) {
-    case "active": return "default"
-    case "standby": return "secondary"
-    case "disabled": return "outline"
-    default: return "outline"
-  }
-}
+
 
 export default function Playbooks() {
+  const { user } = useAuth()
+  const { toast } = useToast()
+
+  const [playbooks, setPlaybooks] = useState<PlaybookData[]>([])
+  const [loading, setLoading] = useState<boolean>(true)
+  const [executingPlaybookId, setExecutingPlaybookId] = useState<string | null>(null)
+  const [executionProgress, setExecutionProgress] = useState<number>(0)
+
+  useEffect(() => {
+    const fetchPlaybooks = async () => {
+      setLoading(true)
+      const { data, error } = await supabase
+        .from("playbooks")
+        .select("id, name, description, steps")
+        .order("name", { ascending: true })
+
+      if (error) {
+        toast({
+          title: "Error fetching playbooks",
+          description: error.message,
+          variant: "destructive",
+        })
+      } else if (data) {
+        setPlaybooks(data)
+      }
+      setLoading(false)
+    }
+
+    fetchPlaybooks()
+  }, [toast])
+
+  const runPlaybook = async (playbook: PlaybookData) => {
+    if (!user) {
+      toast({
+        title: "Not authenticated",
+        description: "You must be logged in to run a playbook.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    if (!playbook.steps || !Array.isArray(playbook.steps)) {
+      toast({
+        title: "Invalid playbook steps",
+        description: "This playbook has no valid steps to execute.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setExecutingPlaybookId(playbook.id)
+    setExecutionProgress(0)
+
+    toast({
+      title: `Running playbook: ${playbook.name}`,
+      description: "Execution started",
+    })
+
+    const executionLog: { step: string; status: string }[] = []
+
+    for (let i = 0; i < playbook.steps.length; i++) {
+      const step = playbook.steps[i] as string
+      toast({
+        title: `Executing step ${i + 1}`,
+        description: step,
+      })
+
+      // Simulate step execution delay
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+
+      executionLog.push({ step, status: "completed" })
+      setExecutionProgress(Math.round(((i + 1) / playbook.steps.length) * 100))
+    }
+
+    toast({
+      title: `Playbook ${playbook.name} completed`,
+      description: "All steps executed successfully",
+    })
+
+    setExecutingPlaybookId(null)
+    setExecutionProgress(0)
+
+    // Save execution log to Supabase
+    const { error } = await supabase.from("playbook_executions").insert({
+      playbook_id: playbook.id,
+      executed_by: user.id,
+      execution_log: executionLog,
+      status: "completed",
+      created_at: new Date().toISOString(),
+      completed_at: new Date().toISOString(),
+    })
+
+    if (error) {
+      toast({
+        title: "Error saving execution log",
+        description: error.message,
+        variant: "destructive",
+      })
+    }
+  }
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -151,9 +154,9 @@ export default function Playbooks() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Active Playbooks</p>
-                <p className="text-2xl font-bold text-success">4</p>
-                <p className="text-xs text-success">Out of 5 total</p>
+                <p className="text-sm font-medium text-muted-foreground">Total Playbooks</p>
+                <p className="text-2xl font-bold text-success">{playbooks.length}</p>
+                <p className="text-xs text-success">Available for execution</p>
               </div>
               <Play className="h-8 w-8 text-success" />
             </div>
@@ -165,6 +168,7 @@ export default function Playbooks() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Executions Today</p>
+                {/* Placeholder: Could be fetched from DB */}
                 <p className="text-2xl font-bold text-primary">47</p>
                 <p className="text-xs text-primary">Automated responses</p>
               </div>
@@ -178,6 +182,7 @@ export default function Playbooks() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Avg Response Time</p>
+                {/* Placeholder */}
                 <p className="text-2xl font-bold text-warning">52s</p>
                 <p className="text-xs text-warning">Faster than manual</p>
               </div>
@@ -191,6 +196,7 @@ export default function Playbooks() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Success Rate</p>
+                {/* Placeholder */}
                 <p className="text-2xl font-bold text-danger">94%</p>
                 <p className="text-xs text-danger">Overall effectiveness</p>
               </div>
@@ -202,107 +208,51 @@ export default function Playbooks() {
 
       {/* Playbooks Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {playbooks.map((playbook) => (
-          <Card key={playbook.id} className="dashboard-card">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="h-10 w-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-                    <BookOpen className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-lg">{playbook.name}</CardTitle>
-                    <p className="text-sm text-muted-foreground">{playbook.description}</p>
-                  </div>
-                </div>
-                <Badge variant={getStatusBadge(playbook.status)} className="text-xs">
-                  {playbook.status.toUpperCase()}
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Statistics */}
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <p className="text-2xl font-bold text-primary">{playbook.successRate}%</p>
-                  <p className="text-xs text-muted-foreground">Success Rate</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-warning">{playbook.totalRuns}</p>
-                  <p className="text-xs text-muted-foreground">Total Runs</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-success">{playbook.avgExecutionTime}</p>
-                  <p className="text-xs text-muted-foreground">Avg Time</p>
-                </div>
-              </div>
-
-              {/* Progress Bar */}
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span>Performance</span>
-                  <span>{playbook.successRate}%</span>
-                </div>
-                <Progress value={playbook.successRate} className="h-2" />
-              </div>
-
-              {/* Triggers */}
-              <div className="space-y-2">
-                <h4 className="text-sm font-medium">Triggers</h4>
-                <div className="flex flex-wrap gap-1">
-                  {playbook.triggers.map((trigger, index) => (
-                    <Badge key={index} variant="outline" className="text-xs">
-                      {trigger}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="space-y-2">
-                <h4 className="text-sm font-medium">Automated Actions</h4>
-                <div className="space-y-1">
-                  {playbook.actions.slice(0, 3).map((action, index) => (
-                    <div key={index} className="flex items-center space-x-2 text-sm">
-                      <CheckCircle className="h-3 w-3 text-success" />
-                      <span className="text-muted-foreground">{action}</span>
+        {loading ? (
+          <p>Loading playbooks...</p>
+        ) : (
+          playbooks.map((playbook) => {
+            const isExecuting = executingPlaybookId === playbook.id
+            return (
+              <Card key={playbook.id} className="dashboard-card">
+                <CardHeader>
+                  <div className="flex items-center space-x-3">
+                    <div className="h-10 w-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+                      <BookOpen className="h-5 w-5 text-primary" />
                     </div>
-                  ))}
-                  {playbook.actions.length > 3 && (
-                    <p className="text-xs text-muted-foreground">
-                      +{playbook.actions.length - 3} more actions
-                    </p>
+                    <div>
+                      <CardTitle className="text-lg">{playbook.name}</CardTitle>
+                      <p className="text-sm text-muted-foreground">{playbook.description}</p>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {/* Progress Bar */}
+                  {isExecuting && (
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Execution Progress</span>
+                        <span>{executionProgress}%</span>
+                      </div>
+                      <Progress value={executionProgress} className="h-2" />
+                    </div>
                   )}
-                </div>
-              </div>
 
-              {/* Actions */}
-              <div className="flex items-center justify-between pt-2 border-t border-dashboard-border">
-                <div className="flex items-center space-x-1 text-xs text-muted-foreground">
-                  <Clock className="h-3 w-3" />
-                  <span>Last run: {playbook.lastRun}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Button variant="ghost" size="sm">
-                    <Eye className="h-4 w-4" />
-                  </Button>
-                  <Button variant="ghost" size="sm">
-                    <Settings className="h-4 w-4" />
-                  </Button>
-                  {playbook.status === "active" ? (
-                    <Button variant="ghost" size="sm">
-                      <Pause className="h-4 w-4" />
+                  {/* Run Playbook Button */}
+                  <div className="flex justify-end">
+                    <Button
+                      variant="default"
+                      disabled={isExecuting}
+                      onClick={() => runPlaybook(playbook)}
+                    >
+                      Run Playbook
                     </Button>
-                  ) : (
-                    <Button variant="ghost" size="sm">
-                      <Play className="h-4 w-4" />
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )
+          })
+        )}
       </div>
     </div>
   )

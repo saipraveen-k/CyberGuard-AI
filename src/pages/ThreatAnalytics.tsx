@@ -1,6 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { 
   BarChart, 
   Bar, 
@@ -16,6 +19,7 @@ import {
   Line
 } from 'recharts'
 import { TrendingUp, Target, Globe, Shield, Download } from "lucide-react"
+import { useState } from "react"
 
 const attackTypesData = [
   { type: "Malware", count: 145, percentage: 32 },
@@ -53,6 +57,39 @@ const affectedSystemsData = [
 const COLORS = ['#3b82f6', '#ef4444', '#f97316', '#eab308', '#22c55e', '#8b5cf6']
 
 export default function ThreatAnalytics() {
+  const [formData, setFormData] = useState({src_ip: '', packet_size: '', protocol: ''})
+  const [result, setResult] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    setError(null)
+    setResult(null)
+    try {
+      const res = await fetch('http://localhost:8000/predict', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          src_ip: formData.src_ip,
+          dst_ip: "10.0.0.1",
+          packet_size: parseInt(formData.packet_size),
+          protocol: formData.protocol
+        })
+      })
+      if (!res.ok) {
+        const errData = await res.json()
+        throw new Error(errData.detail || 'Prediction failed')
+      }
+      const data = await res.json()
+      setResult(data)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -121,6 +158,51 @@ export default function ThreatAnalytics() {
           </CardContent>
         </Card>
       </div>
+
+      {/* AI Threat Prediction */}
+      <Card className="dashboard-card">
+        <CardHeader>
+          <CardTitle>AI Threat Prediction</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <Label htmlFor="src_ip">IP Address</Label>
+              <Input id="src_ip" value={formData.src_ip} onChange={(e)=>setFormData({...formData, src_ip: e.target.value})} placeholder="e.g. 192.168.1.1" />
+            </div>
+            <div>
+              <Label htmlFor="packet_size">Packet Size</Label>
+              <Input id="packet_size" type="number" value={formData.packet_size} onChange={(e)=>setFormData({...formData, packet_size: e.target.value})} placeholder="e.g. 100" />
+            </div>
+            <div>
+              <Label htmlFor="protocol">Protocol</Label>
+              <Select value={formData.protocol} onValueChange={(value)=>setFormData({...formData, protocol: value})}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select protocol" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="TCP">TCP</SelectItem>
+                  <SelectItem value="UDP">UDP</SelectItem>
+                  <SelectItem value="ICMP">ICMP</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <Button type="submit" disabled={loading}>{loading ? "Predicting..." : "Predict Threat"}</Button>
+          </form>
+          {error && <p className="mt-2 text-destructive font-semibold">{error}</p>}
+          {result && (
+            <Card className="mt-4 border">
+              <CardHeader>
+                <CardTitle>Prediction Result</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>Threat Score: <span className="font-bold">{result.threat_score}</span></p>
+                <p>Label: <Badge variant={result.label === 'Suspicious' ? 'destructive' : 'secondary'}>{result.label}</Badge></p>
+              </CardContent>
+            </Card>
+          )}
+        </CardContent>
+      </Card>
 
       {/* Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
