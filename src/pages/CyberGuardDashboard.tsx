@@ -16,15 +16,16 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
 import { toast } from "sonner";
 
 export default function CyberGuardDashboard() {
   const { user, userRole, loading, signOut } = useAuth();
   const navigate = useNavigate();
   
-  const [alerts, setAlerts] = useState<any[]>([]);
-  const [incidents, setIncidents] = useState<any[]>([]);
-  const [blockchainLogs, setBlockchainLogs] = useState<any[]>([]);
+  const [alerts, setAlerts] = useState<Tables<"alerts">[]>([]);
+  const [incidents, setIncidents] = useState<Tables<"incidents">[]>([]);
+  const [blockchainLogs, setBlockchainLogs] = useState<Tables<"blockchain_logs">[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [severityFilter, setSeverityFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");

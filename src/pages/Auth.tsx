@@ -42,8 +42,8 @@ export default function Auth() {
         toast.success("Signed in successfully!");
         navigate("/");
       }
-    } catch (error: any) {
-      toast.error(error.message || "Authentication failed");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Authentication failed");
     } finally {
       setLoading(false);
     }
