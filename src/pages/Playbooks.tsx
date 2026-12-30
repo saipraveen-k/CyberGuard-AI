@@ -19,13 +19,13 @@ import { useState, useEffect } from "react"
 import { supabase } from "@/integrations/supabase/client"
 import { useAuth } from "@/hooks/useAuth"
 import { useToast } from "@/hooks/use-toast"
-import { Database } from "@/integrations/supabase/types"
+import type { Json } from "@/integrations/supabase/types"
 
 type PlaybookData = {
   id: string
   name: string
   description: string | null
-  steps: any
+  steps: Json
 }
 
 
